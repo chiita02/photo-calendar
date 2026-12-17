@@ -15,6 +15,7 @@
   --bg:#eef1f2; --surface:#ffffff; --ink:#1b2427; --muted:#66757a; --line:#d5dcdf;
   --accent:#1f6f78; --accent-ink:#ffffff; --sun:#c2412d; --sat:#2d62b5; --frame:#dfe5e7;
   --ok:#2f7d4f; --warn:#b26a00; --shade:rgba(10,18,20,.55);
+  --band:#cfe6e8; --band-ink:#123b40;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light;
@@ -22,7 +23,7 @@
 @media (prefers-color-scheme: dark){:root{
   --bg:#121719; --surface:#1b2225; --ink:#e4ecee; --muted:#93a3a8; --line:#2c373b;
   --accent:#5fb3bc; --accent-ink:#0d1517; --sun:#ef7a66; --sat:#7ea8ec; --frame:#263034;
-  --ok:#6cc08d; --warn:#e3a443; --shade:rgba(0,0,0,.7); color-scheme:dark}}
+  --ok:#6cc08d; --warn:#e3a443; --shade:rgba(0,0,0,.7); --band:#1f4a4f; --band-ink:#d6f0f2; color-scheme:dark}}
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
@@ -71,6 +72,43 @@ header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em;flex:
 .cell .ttl{font-size:11px;line-height:1.3;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .cell.has .ttl,.cell.titled .ttl{background:var(--surface)}
 @media (min-width:640px){.cell .num{font-size:14px}.cell .ttl{font-size:12px}.grid{gap:6px}}
+/* multi-day events: a coloured band along the bottom of each day */
+.cell.ev .ttl{background:var(--band);color:var(--band-ink)}
+.cell.ev-s .ttl{box-shadow:inset 3px 0 0 var(--accent)}
+.cell.ev-e .ttl{box-shadow:inset -3px 0 0 var(--accent)}
+.cell.ev-s.ev-e .ttl{box-shadow:inset 3px 0 0 var(--accent),inset -3px 0 0 var(--accent)}
+
+/* tags */
+.chips,.tagbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 11px;font-size:13px;line-height:1.5;display:inline-flex;align-items:center;gap:2px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip .x{border:0;background:none;color:inherit;padding:0 0 0 4px;font-size:14px;line-height:1;opacity:.8}
+.tagin{border:1px dashed var(--line);border-radius:999px;padding:3px 11px;background:transparent;width:8.5em;font-size:13px;line-height:1.5}
+.row .rt{font-size:12px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evchip{border:0;background:var(--band);color:var(--band-ink);border-radius:8px;padding:6px 10px;font-size:13px;text-align:left}
+.row.ev{background:var(--band);border-color:transparent;color:var(--band-ink)}
+.row.ev .d,.row.ev .m,.row.ev .rt{color:inherit;opacity:.85}
+
+/* year view */
+.ymonth{display:flex;flex-direction:column;gap:8px}
+.ymh{display:flex;align-items:baseline;gap:10px;border:0;background:none;padding:0;text-align:left}
+.ymh b{font-size:18px;font-family:var(--f-mono)}
+.ymh small{color:var(--muted);font-size:13px}
+.ymonth.empty .ymh b{font-size:14px;color:var(--muted)}
+.ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px}
+.ytile{position:relative;aspect-ratio:1;max-width:100%;border:0;padding:0;border-radius:6px;background:var(--frame) center/cover;overflow:hidden}
+.ytile .n{position:absolute;top:2px;left:5px;font:500 12px var(--f-mono);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.ytile.noimg .n{color:var(--ink);text-shadow:none}
+.ytile .tt{position:absolute;left:0;right:0;bottom:0;font-size:10px;line-height:1.4;background:var(--shade);color:#fff;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+
+/* event sheet */
+.evdates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.evdates label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.evday{display:flex;flex-direction:column;gap:6px}
+.evdh{display:flex;align-items:baseline;gap:10px;border:0;border-bottom:1px solid var(--line);background:none;padding:4px 0;text-align:left}
+.evdh .d{font-family:var(--f-mono);font-weight:500}
+.evdh .t{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evdh .c{color:var(--muted);font-size:13px;white-space:nowrap}
 
 .hint{border:1px dashed var(--line);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:14px}
 .hint b{color:var(--ink)}
@@ -101,7 +139,7 @@ header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em;flex:
 .settings p{margin:0;font-size:14px;color:var(--muted)}
 .settings code{font-family:var(--f-mono);font-size:12px;word-break:break-all}
 
-.lb{position:fixed;inset:0;z-index:20;background:#0b0f10;color:#eef3f4;display:flex;flex-direction:column;
+.lb{position:fixed;inset:0;z-index:1000;background:#0b0f10;color:#eef3f4;display:flex;flex-direction:column;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .lb .bar{display:flex;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));flex-wrap:wrap}
 .lb .bar .pos{flex:1;font-family:var(--f-mono);font-size:13px;opacity:.8}
@@ -143,7 +181,7 @@ header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em;flex:
 .photos.selecting button:not(.on){opacity:.55}
 .dock{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));margin-top:4px;z-index:2}
 .dock .grow{flex:1;min-width:0;font-weight:500}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:1001;
   background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:calc(100% - 32px);box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .progress{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
@@ -169,7 +207,8 @@ header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em;flex:
   </div>
   <div class="tabs" role="tablist">
     <button role="tab" id="tabCal" aria-selected="true">カレンダー</button>
-    <button role="tab" id="tabList" aria-selected="false">イベント一覧</button>
+    <button role="tab" id="tabYear" aria-selected="false">年</button>
+    <button role="tab" id="tabList" aria-selected="false">一覧</button>
   </div>
 
   <section id="calView">
@@ -187,8 +226,20 @@ header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em;flex:
     <div class="hint" id="hint" hidden></div>
   </section>
 
+  <section id="yearView" hidden>
+    <div class="monthbar">
+      <div class="label" id="yearLabel"></div>
+      <button class="iconbtn" id="prevY" aria-label="前の年">‹</button>
+      <button class="btn" id="thisYear">今年</button>
+      <button class="iconbtn" id="nextY" aria-label="次の年">›</button>
+    </div>
+    <div class="chips" id="tagFilterY" style="margin-top:10px"></div>
+    <div id="yearBody" style="display:flex;flex-direction:column;gap:18px;margin-top:14px"></div>
+  </section>
+
   <section id="listView" hidden>
-    <input class="search" id="q" type="search" placeholder="タイトル・メモで検索（例：運動会）">
+    <input class="search" id="q" type="search" placeholder="タイトル・メモ・タグで検索（例：運動会）">
+    <div class="chips" id="tagFilterL" style="margin-top:10px"></div>
     <div style="height:10px"></div>
     <div class="list" id="list"></div>
   </section>
@@ -205,7 +256,9 @@ header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em;flex:
     </div>
     <input class="titlein" id="titleIn" placeholder="タイトル（例：運動会）" maxlength="80">
     <textarea class="memo" id="memoIn" placeholder="メモ"></textarea>
+    <div class="tagbox" id="dayTags"></div>
     <div class="small" id="savedMsg"></div>
+    <div class="actions" id="dayEvents"></div>
     <div class="photos" id="photos"></div>
     <div class="actions" id="dayActions">
       <label class="btn" for="file" id="addHere" hidden>＋ この日に写真を追加</label>
@@ -217,6 +270,29 @@ header.top h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em;flex:
       <button class="btn" id="shareCancel">キャンセル</button>
       <button class="btn" id="moveGo">日付を移動</button>
       <button class="btn primary" id="shareGo">共有</button>
+    </div>
+  </div>
+</div>
+
+<!-- event sheet: several days (trip, holidays) as one -->
+<div class="sheet" id="evSheet" hidden>
+  <div class="inner">
+    <div class="sheethead">
+      <button class="iconbtn" id="closeEv" aria-label="閉じる">×</button>
+      <div class="date" id="evRange"></div>
+    </div>
+    <input class="titlein" id="evTitle" placeholder="旅行・連休の名前（例：北海道旅行）" maxlength="80">
+    <div class="evdates">
+      <label>開始<input type="date" class="field" id="evStart"></label>
+      <label>終了<input type="date" class="field" id="evEnd"></label>
+    </div>
+    <textarea class="memo" id="evMemo" placeholder="メモ"></textarea>
+    <div class="tagbox" id="evTags"></div>
+    <div class="small" id="evSaved"></div>
+    <div id="evDays" style="display:flex;flex-direction:column;gap:16px"></div>
+    <div class="actions" style="margin-top:8px">
+      <button class="btn danger" id="evDel">このまとめを削除</button>
+      <button class="btn danger" id="evDelYes" hidden>削除する（写真や日ごとの記録は消えません）</button>
     </div>
   </div>
 </div>
@@ -355,8 +431,10 @@ const idbCount = s => idbOp(s,'readonly', st => st.count());
 
 /* ---------------- Data model & merge ----------------
    index = { version:1, days:{ "YYYY-MM-DD": {title, memo, cover, photos:[{id,thumb,taken,w,h,addedAt}] (always by time), removed:{id: ts}, updatedAt} },
-             deleted:{ "YYYY-MM-DD": ts } }                                  */
-const emptyIndex = () => ({version:1, days:{}, deleted:{}});
+             deleted:{ "YYYY-MM-DD": ts },
+             events:{ id: {id, title, start, end, memo, tags, updatedAt} }, deletedEvents:{ id: ts } }
+   Days also carry tags:[...]                                               */
+const emptyIndex = () => ({version:1, days:{}, deleted:{}, events:{}, deletedEvents:{}});
 let local = emptyIndex();
 let dirty = false, editSeq = 0;
 
@@ -400,15 +478,26 @@ function merge(a, b){
     if(day && (day.updatedAt||0) > tomb) out.days[k] = day;
     else if(tomb) out.deleted[k] = tomb;
   }
+  // events: the newer version wins; a deletion wins over anything older
+  const ids = new Set([...Object.keys(a.events||{}), ...Object.keys(b.events||{}), ...Object.keys(a.deletedEvents||{}), ...Object.keys(b.deletedEvents||{})]);
+  for(const id of [...ids].sort()){
+    const ea = a.events?.[id], eb = b.events?.[id];
+    const e = ea && eb ? ((ea.updatedAt||0) >= (eb.updatedAt||0) ? ea : eb) : (ea || eb);
+    const tomb = Math.max(a.deletedEvents?.[id]||0, b.deletedEvents?.[id]||0);
+    if(e && (e.updatedAt||0) > tomb) out.events[id] = clone(e);
+    else if(tomb) out.deletedEvents[id] = tomb;
+  }
   return out;
 }
 function normalize(ix){
   const o = emptyIndex();
   for(const k of Object.keys(ix.days||{}).sort()) o.days[k] = ix.days[k];
   for(const k of Object.keys(ix.deleted||{}).sort()) o.deleted[k] = ix.deleted[k];
+  for(const k of Object.keys(ix.events||{}).sort()) o.events[k] = ix.events[k];
+  for(const k of Object.keys(ix.deletedEvents||{}).sort()) o.deletedEvents[k] = ix.deletedEvents[k];
   return JSON.stringify(o);
 }
-const isEmptyDay = d => !d.title && !(d.memo||'').trim() && !(d.photos||[]).length;
+const isEmptyDay = d => !d.title && !(d.memo||'').trim() && !(d.photos||[]).length && !(d.tags||[]).length;
 function blank(k){ return {date:k, title:'', memo:'', cover:null, photos:[], removed:{}}; }
 
 async function saveLocal(){ try{ await idbPut('kv','index',local); await idbPut('kv','dirty',dirty); }catch(e){} }
@@ -681,9 +770,11 @@ function renderCal(){
     if(d<1 || d>n){ out.push('<div class="cell out"></div>'); continue; }
     const k = keyOf(viewY,viewM,d), b = local.days[k], w = i%7;
     const ph = coverOf(b);
-    const cls = ['cell', w===0?'sun':w===6?'sat':'', ph?'has':'', b&&b.title?'titled':'', k===tk?'today':''].join(' ');
+    const ev = eventsOn(k)[0], evHead = ev && (k === ev.start || w === 0 || d === 1);
+    const cls = ['cell', w===0?'sun':w===6?'sat':'', ph?'has':'', b&&b.title?'titled':'', k===tk?'today':'',
+      ev ? 'ev' : '', evHead ? 'ev-s' : '', ev && (k === ev.end || w === 6 || d === n) ? 'ev-e' : ''].join(' ');
     const cnt = b && b.photos && b.photos.length ? `<span class="cnt">${b.photos.length}</span>` : '';
-    const ttl = b && b.title ? esc(b.title) : '';
+    const ttl = b && b.title ? esc(b.title) : (evHead ? esc(ev.title || '') : '');
     out.push(`<button class="${cls}" data-k="${k}" aria-label="${fmtDate(k)} ${ttl}"><div class="ph" ${ph?`data-img="${ph.thumb||ph.id}"`:''}></div><span class="num">${d}</span>${cnt}<div class="ttl">${ttl||'&nbsp;'}</div></button>`);
   }
   $('cal').innerHTML = out.join(''); hydrate($('cal'));
@@ -703,18 +794,38 @@ $('cal').addEventListener('touchend', e => {
 
 /* ---------------- UI: list ---------------- */
 function contentKeys(){ return Object.keys(local.days).sort(); }
+const tagLine = ts => ts && ts.length ? `<div class="rt">${ts.map(t => '#' + esc(t)).join(' ')}</div>` : '';
 function renderList(){
+  if($('listView').hidden) return;
+  renderTagFilter($('tagFilterL'));
   const q = $('q').value.trim().toLowerCase();
-  const keys = contentKeys().reverse().filter(k => !q || ((local.days[k].title||'') + ' ' + (local.days[k].memo||'')).toLowerCase().includes(q));
-  $('list').innerHTML = keys.length ? keys.map(k => { const b = local.days[k], ph = coverOf(b);
-    return `<button class="row" data-k="${k}"><div class="thumb" ${ph?`data-img="${ph.thumb||ph.id}"`:''}></div><div style="min-width:0"><div class="d">${fmtDate(k)} · ${(b.photos||[]).length}枚</div><div class="t">${esc(b.title||'（タイトルなし）')}</div>${b.memo?`<div class="m">${esc(b.memo)}</div>`:''}</div></button>`; }).join('')
-    : `<div class="hint">${q ? '該当する記録はありません。' : 'まだ記録がありません。'}</div>`;
+  const textOk = (...parts) => !q || parts.join(' ').toLowerCase().includes(q);
+  const items = [];
+  for(const e of eventList()) if(eventMatches(e) && textOk(e.title, e.memo, (e.tags||[]).join(' '))) items.push({key: e.start, ev: e});
+  for(const k of contentKeys()){ const b = local.days[k]; if(dayMatches(k) && textOk(b.title, b.memo, (b.tags||[]).join(' '))) items.push({key: k, k}); }
+  items.sort((a, b) => b.key.localeCompare(a.key) || (a.ev ? -1 : b.ev ? 1 : 0));
+  $('list').innerHTML = items.length ? items.map(it => {
+    if(it.ev){
+      const e = it.ev, st = eventStats(e);
+      return `<button class="row ev" data-ev="${e.id}"><div class="thumb" ${st.cover ? `data-img="${st.cover.thumb||st.cover.id}"` : ''}></div><div style="min-width:0"><div class="d">${fmtRange(e)} · ${st.photos}枚</div><div class="t">${esc(e.title || '（名前なし）')}</div>${tagLine(e.tags)}${e.memo ? `<div class="m">${esc(e.memo)}</div>` : ''}</div></button>`;
+    }
+    const b = local.days[it.k], ph = coverOf(b);
+    return `<button class="row" data-k="${it.k}"><div class="thumb" ${ph?`data-img="${ph.thumb||ph.id}"`:''}></div><div style="min-width:0"><div class="d">${fmtDate(it.k)} · ${(b.photos||[]).length}枚</div><div class="t">${esc(b.title||'（タイトルなし）')}</div>${tagLine(b.tags)}${b.memo?`<div class="m">${esc(b.memo)}</div>`:''}</div></button>`;
+  }).join('') : `<div class="hint">${q || tagFilter ? '該当する記録はありません。' : 'まだ記録がありません。'}</div>`;
   hydrate($('list'));
 }
-$('list').addEventListener('click', e => { const b = e.target.closest('button.row'); if(b) openDay(b.dataset.k); });
+$('list').addEventListener('click', e => {
+  const ev = e.target.closest('button[data-ev]'); if(ev){ openEvent(ev.dataset.ev); return; }
+  const b = e.target.closest('button.row'); if(b) openDay(b.dataset.k);
+});
 $('q').addEventListener('input', renderList);
-function setTab(list){ $('tabCal').setAttribute('aria-selected', String(!list)); $('tabList').setAttribute('aria-selected', String(list)); $('calView').hidden = list; $('listView').hidden = !list; if(list) renderList(); }
-$('tabCal').onclick = () => setTab(false); $('tabList').onclick = () => setTab(true);
+function setTab(t){
+  [['cal','tabCal','calView'], ['year','tabYear','yearView'], ['list','tabList','listView']].forEach(([n, tab, view]) => {
+    $(tab).setAttribute('aria-selected', String(t === n)); $(view).hidden = t !== n;
+  });
+  if(t === 'cal') renderCal(); else if(t === 'year') renderYear(); else renderList();
+}
+$('tabCal').onclick = () => setTab('cal'); $('tabYear').onclick = () => { yearY = viewY; setTab('year'); }; $('tabList').onclick = () => setTab('list');
 
 function renderHint(){
   const h = $('hint');
@@ -724,17 +835,214 @@ function renderHint(){
     : '<b>ログイン</b>すると、ドライブに保存した写真と記録が表示されます。'; return; }
   h.hidden = true;
 }
-function renderAll(){ renderCal(); if(!$('listView').hidden) renderList(); renderHint(); if(openDate) renderDay(); if(lbIndex >= 0) renderLb(); updateConn(); }
+function renderAll(){ renderCal(); renderYear(); renderList(); renderHint(); if(openDate) renderDay(); if(openEv) renderEvent(); if(lbIndex >= 0) renderLb(); updateConn(); }
+
+/* ---------------- Overlay helpers ---------------- */
+let zTop = 10;
+function raise(el){ el.style.zIndex = String(++zTop); }
+function syncScroll(){ document.body.style.overflow = ['sheet','evSheet','settings','picker'].some(id => !$(id).hidden) ? 'hidden' : ''; }
+
+/* ---------------- Events (旅行・連休をまとめる) ---------------- */
+const addDays = (k, n) => { const {y,m,d} = parseKey(k); const t = new Date(Date.UTC(y, m-1, d+n)); return keyOf(t.getUTCFullYear(), t.getUTCMonth()+1, t.getUTCDate()); };
+function rangeKeys(s, e){ const out = []; for(let k = s; k <= e && out.length < 400; k = addDays(k, 1)) out.push(k); return out; }
+const md = k => { const {m,d} = parseKey(k); return `${m}/${d}`; };
+const wd = k => { const {y,m,d} = parseKey(k); return WD[new Date(y,m-1,d).getDay()]; };
+function fmtRange(e){
+  const a = parseKey(e.start), b = parseKey(e.end), n = rangeKeys(e.start, e.end).length;
+  const right = a.y === b.y ? `${b.m}/${b.d}（${wd(e.end)}）` : `${b.y}/${b.m}/${b.d}（${wd(e.end)}）`;
+  return n === 1 ? `${a.y}/${a.m}/${a.d}（${wd(e.start)}）・1日` : `${a.y}/${a.m}/${a.d}（${wd(e.start)}）〜${right}・${n}日間`;
+}
+const MAX_EVENT_DAYS = 62;
+function eventList(){ return Object.values(local.events || {}).sort((a,b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || (a.id < b.id ? -1 : 1)); }
+function eventsOn(k){ return eventList().filter(e => e.start <= k && k <= e.end); }
+function eventStats(e){
+  let photos = 0, cover = null;
+  for(const k of rangeKeys(e.start, e.end)){ const b = local.days[k]; if(!b) continue; photos += (b.photos||[]).length; if(!cover) cover = coverOf(b); }
+  return {photos, cover};
+}
+function commit(){ dirty = true; editSeq++; saveLocal(); renderAll(); scheduleSync(); }
+function writeEvent(id, fn){
+  local.events ||= {}; local.deletedEvents ||= {};
+  const cur = clone(local.events[id] || {id, title:'', start: todayKey(), end: todayKey(), memo:'', tags:[]});
+  const next = fn(cur); next.id = id; next.updatedAt = Date.now();
+  if(next.end < next.start) [next.start, next.end] = [next.end, next.start];
+  local.events[id] = next; delete local.deletedEvents[id];
+  commit();
+}
+function deleteEvent(id){ if(!local.events?.[id]) return; delete local.events[id]; (local.deletedEvents ||= {})[id] = Date.now(); commit(); }
+
+/* ---------------- Tags ---------------- */
+const normTag = t => String(t).replace(/[,、，]/g, '').replace(/^[#＃\s]+/, '').trim().slice(0, 20);
+function allTags(){
+  const c = new Map(), add = ts => (ts||[]).forEach(t => c.set(t, (c.get(t)||0) + 1));
+  Object.values(local.days).forEach(d => add(d.tags)); eventList().forEach(e => add(e.tags));
+  return [...c.entries()].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]);
+}
+function dayTagsAll(k){ const s = new Set(local.days[k]?.tags || []); eventsOn(k).forEach(e => (e.tags||[]).forEach(t => s.add(t))); return [...s]; }
+let tagFilter = null;
+const dayMatches = k => !tagFilter || dayTagsAll(k).includes(tagFilter);
+const eventMatches = e => !tagFilter || (e.tags||[]).includes(tagFilter) || rangeKeys(e.start, e.end).some(k => (local.days[k]?.tags||[]).includes(tagFilter));
+function renderTagFilter(el){
+  const tags = allTags();
+  if(tagFilter && !tags.includes(tagFilter)) tagFilter = null;
+  el.hidden = !tags.length;
+  el.innerHTML = `<button class="chip ${tagFilter ? '' : 'on'}" data-tf="">すべて</button>`
+    + tags.map(t => `<button class="chip ${t === tagFilter ? 'on' : ''}" data-tf="${esc(t)}">#${esc(t)}</button>`).join('');
+}
+function onTagFilterClick(e){ const b = e.target.closest('[data-tf]'); if(!b) return; tagFilter = b.dataset.tf || null; renderYear(); renderList(); }
+$('tagFilterY').addEventListener('click', onTagFilterClick); $('tagFilterL').addEventListener('click', onTagFilterClick);
+/* tag editor used on the day and event sheets; keeps what is being typed across re-renders */
+function renderTagEditor(el, tags){
+  const a = document.activeElement, typing = el.contains(a) && a.classList.contains('tagin') ? a.value : null;
+  const sug = allTags().filter(t => !tags.includes(t)).slice(0, 8);
+  el.innerHTML = tags.map(t => `<span class="chip on">#${esc(t)}<button class="x" data-rm="${esc(t)}" aria-label="${esc(t)}を外す">×</button></span>`).join('')
+    + `<input class="tagin" placeholder="＋ タグ" maxlength="20" enterkeyhint="done" aria-label="タグを追加">`
+    + (sug.length ? `<span class="small" style="width:100%;min-height:0">よく使うタグ（タップで追加）</span>` + sug.map(t => `<button class="chip" data-add="${esc(t)}">#${esc(t)}</button>`).join('') : '');
+  if(typing !== null){ const i = el.querySelector('.tagin'); i.value = typing; i.focus(); }
+}
+function bindTagEditor(el, get, set){
+  const add = v => { const t = normTag(v); if(!t) return; const cur = get(); if(!cur.includes(t)) set([...cur, t]); };
+  const take = (inp, refocus) => { const v = inp.value; inp.value = ''; add(v); if(refocus) setTimeout(() => { const i = el.querySelector('.tagin'); if(i) i.focus(); }, 0); };
+  el.addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm]'); if(rm){ set(get().filter(t => t !== rm.dataset.rm)); return; }
+    const ad = e.target.closest('[data-add]'); if(ad) add(ad.dataset.add);
+  });
+  el.addEventListener('keydown', e => {
+    if(!e.target.classList.contains('tagin') || e.isComposing || e.keyCode === 229) return;   // never cut Japanese input mid-conversion
+    if(e.key === 'Enter' || e.key === ','){ e.preventDefault(); take(e.target, true); }
+  });
+  el.addEventListener('input', e => { if(e.target.classList.contains('tagin') && !e.isComposing && /[,、，]$/.test(e.target.value)) take(e.target, true); });
+  el.addEventListener('focusout', e => { if(e.target.classList.contains('tagin') && e.target.value.trim()) take(e.target, false); });
+}
+bindTagEditor($('dayTags'), () => local.days[openDate]?.tags || [], tags => writeDay(openDate, c => ({...c, tags})));
+
+/* ---------------- Day sheet: events this day belongs to ---------------- */
+function renderDayEvents(){
+  $('dayEvents').innerHTML = eventsOn(openDate).map(e => `<button class="evchip" data-ev="${e.id}"><b>${esc(e.title || '（名前なし）')}</b>　${md(e.start)}〜${md(e.end)} ›</button>`).join('')
+    + `<button class="btn" id="newEvent">＋ 期間でまとめる（旅行・連休）</button>`;
+}
+$('dayEvents').addEventListener('click', e => {
+  const c = e.target.closest('[data-ev]'); if(c){ openEvent(c.dataset.ev); return; }
+  if(e.target.closest('#newEvent')){
+    const id = 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), k = openDate;
+    writeEvent(id, c => ({...c, start: k, end: addDays(k, 1)}));
+    openEvent(id, true);
+    toast('名前と終了日を入れてください');
+  }
+});
+
+/* ---------------- Event sheet ---------------- */
+let openEv = null, evNew = false, evTimer = null, evPending = false, evDeleteOnClose = null;
+function openEvent(id, isNew){
+  if(!local.events?.[id]) return;
+  if(!openEv) pushOverlay();
+  openEv = id; evNew = !!isNew;
+  const e = local.events[id];
+  $('evTitle').value = e.title || ''; $('evMemo').value = e.memo || ''; $('evSaved').textContent = '';
+  $('evDel').hidden = false; $('evDelYes').hidden = true;
+  $('evSheet').hidden = false; raise($('evSheet')); syncScroll(); $('evSheet').scrollTop = 0;
+  renderEvent();
+  if(isNew) setTimeout(() => $('evTitle').focus(), 60);
+}
+function closeEvent(){
+  flushEv();
+  const id = openEv, e = local.events?.[id];
+  const drop = evDeleteOnClose === id || (e && evNew && !e.title && !(e.memo||'').trim() && !(e.tags||[]).length);
+  openEv = null; evNew = false; evDeleteOnClose = null;
+  $('evSheet').hidden = true; syncScroll();
+  if(drop && e) deleteEvent(id); else renderAll();
+}
+function renderEvent(){
+  const e = local.events?.[openEv];
+  if(!e){ $('evRange').textContent = '（削除されたまとめ）'; $('evDays').innerHTML = ''; return; }
+  $('evRange').textContent = fmtRange(e);
+  if(!evPending && document.activeElement !== $('evTitle')) $('evTitle').value = e.title || '';
+  if(!evPending && document.activeElement !== $('evMemo')) $('evMemo').value = e.memo || '';
+  if(document.activeElement !== $('evStart')) $('evStart').value = e.start;
+  if(document.activeElement !== $('evEnd')) $('evEnd').value = e.end;
+  renderTagEditor($('evTags'), e.tags || []);
+  $('evDays').innerHTML = rangeKeys(e.start, e.end).map(k => {
+    const b = local.days[k], ps = b?.photos || [];
+    return `<div class="evday"><button class="evdh" data-k="${k}"><span class="d">${md(k)}（${wd(k)}）</span><span class="t">${esc(b?.title || '')}</span><span class="c">${ps.length ? ps.length + '枚' : '記録なし'} ›</span></button>`
+      + (ps.length ? `<div class="photos">${ps.map((p, i) => `<button data-k="${k}" data-i="${i}" data-img="${p.thumb||p.id}" aria-label="写真 ${i+1}"></button>`).join('')}</div>` : '')
+      + `</div>`;
+  }).join('');
+  hydrate($('evDays'));
+}
+$('evDays').addEventListener('click', e => {
+  const ph = e.target.closest('button[data-i]'); if(ph){ openDay(ph.dataset.k); openLb(+ph.dataset.i); return; }
+  const h = e.target.closest('.evdh'); if(h) openDay(h.dataset.k);
+});
+function onEvText(){ evPending = true; $('evSaved').textContent = '入力中…'; clearTimeout(evTimer); evTimer = setTimeout(flushEv, 800); }
+function flushEv(){
+  if(!evPending || !openEv) return; clearTimeout(evTimer); evPending = false;
+  const e = local.events?.[openEv]; if(!e) return;
+  const title = $('evTitle').value.trim(), memo = $('evMemo').value;
+  if(e.title === title && (e.memo||'') === memo){ $('evSaved').textContent = ''; return; }
+  writeEvent(openEv, c => ({...c, title, memo})); $('evSaved').textContent = '保存しました';
+}
+$('evTitle').addEventListener('input', onEvText); $('evMemo').addEventListener('input', onEvText);
+$('evTitle').addEventListener('blur', flushEv); $('evMemo').addEventListener('blur', flushEv);
+function onEvDate(){
+  const s = $('evStart').value, en = $('evEnd').value; if(!s || !en || !openEv) return;
+  const [a, b] = s <= en ? [s, en] : [en, s];
+  if(rangeKeys(a, b).length > MAX_EVENT_DAYS){ toast(`まとめられるのは${MAX_EVENT_DAYS}日までです`); $('evStart').blur(); $('evEnd').blur(); renderEvent(); return; }
+  writeEvent(openEv, c => ({...c, start: a, end: b}));
+}
+$('evStart').addEventListener('change', onEvDate); $('evEnd').addEventListener('change', onEvDate);
+bindTagEditor($('evTags'), () => local.events?.[openEv]?.tags || [], tags => writeEvent(openEv, c => ({...c, tags})));
+$('evDel').onclick = () => { $('evDel').hidden = true; $('evDelYes').hidden = false; };
+$('evDelYes').onclick = () => { evDeleteOnClose = openEv; viaBack(closeEvent)(); toast('まとめを削除しました（写真と日ごとの記録はそのままです）'); };
+
+/* ---------------- Year view ---------------- */
+let yearY = now.getFullYear();
+function renderYear(){
+  if($('yearView').hidden) return;
+  $('yearLabel').innerHTML = `${yearY}<small>${yearY}年</small>`;
+  renderTagFilter($('tagFilterY'));
+  const evs = eventList().filter(eventMatches), out = [];
+  let any = false;
+  for(let m = 1; m <= 12; m++){
+    const pre = `${yearY}-${pad(m)}-`;
+    const keys = Object.keys(local.days).filter(k => k.startsWith(pre) && dayMatches(k)).sort();
+    const mevs = evs.filter(e => e.start <= pre + '31' && e.end >= pre + '01');
+    if(!keys.length && !mevs.length){
+      if(tagFilter) continue;
+      const last = out[out.length - 1];   // runs of empty months collapse into one line (1月〜9月 記録なし)
+      if(last && last.empty){ last.to = m; } else out.push({empty: true, from: m, to: m});
+      continue;
+    }
+    any = true;
+    const photos = keys.reduce((a, k) => a + (local.days[k].photos||[]).length, 0);
+    out.push(`<div class="ymonth"><button class="ymh" data-m="${m}"><b>${m}月</b><small>${keys.length}日・${photos}枚 ›</small></button>`
+      + (mevs.length ? `<div class="chips">${mevs.map(e => `<button class="evchip" data-ev="${e.id}"><b>${esc(e.title || '（名前なし）')}</b>　${md(e.start)}〜${md(e.end)}</button>`).join('')}</div>` : '')
+      + (keys.length ? `<div class="ygrid">${keys.map(k => { const b = local.days[k], ph = coverOf(b);
+          return `<button class="ytile ${ph ? '' : 'noimg'}" data-k="${k}" ${ph ? `data-img="${ph.thumb||ph.id}"` : ''} aria-label="${fmtDate(k)}"><span class="n">${parseKey(k).d}</span>${b.title ? `<span class="tt">${esc(b.title)}</span>` : ''}</button>`; }).join('')}</div>` : '')
+      + `</div>`);
+  }
+  const html = out.map(o => typeof o === 'string' ? o
+    : `<div class="ymonth empty"><button class="ymh" data-m="${o.from}"><b>${o.from === o.to ? o.from + '月' : o.from + '月〜' + o.to + '月'}</b><small>記録なし</small></button></div>`).join('');
+  $('yearBody').innerHTML = (any ? '' : `<div class="hint">${tagFilter ? `#${esc(tagFilter)} の記録はこの年にありません。` : 'この年の記録はまだありません。'}</div>`) + html;
+  hydrate($('yearBody'));
+}
+$('yearBody').addEventListener('click', e => {
+  const t = e.target.closest('[data-k]'); if(t){ openDay(t.dataset.k); return; }
+  const ev = e.target.closest('[data-ev]'); if(ev){ openEvent(ev.dataset.ev); return; }
+  const mh = e.target.closest('[data-m]'); if(mh){ viewY = yearY; viewM = +mh.dataset.m; setTab('cal'); }
+});
+$('prevY').onclick = () => { yearY--; renderYear(); };
+$('nextY').onclick = () => { yearY++; renderYear(); };
+$('thisYear').onclick = () => { yearY = new Date().getFullYear(); renderYear(); };
 
 /* ---------------- UI: day sheet ---------------- */
 let openDate = null, pendingText = false, textTimer = null;
 function openDay(k){
   openDate = k; const {y,m} = parseKey(k); viewY = y; viewM = m;
-  $('sheet').hidden = false; document.body.style.overflow = 'hidden';
+  $('sheet').hidden = false; raise($('sheet')); syncScroll();
   $('titleIn').value = local.days[k]?.title || ''; $('memoIn').value = local.days[k]?.memo || '';
   $('savedMsg').textContent = ''; renderDay(); $('sheet').scrollTop = 0;
 }
-function closeDay(){ flushText(); exitShare(); openDate = null; $('sheet').hidden = true; document.body.style.overflow = ''; renderCal(); }
+function closeDay(){ flushText(); exitShare(); openDate = null; $('sheet').hidden = true; syncScroll(); renderAll(); }
 function renderDay(){
   const b = local.days[openDate] || {};
   $('sheetDate').textContent = fmtDate(openDate);
@@ -749,6 +1057,8 @@ function renderDay(){
   $('shareBar').hidden = !shareSel;
   if(shareSel){ $('shareCount').textContent = `${shareSel.size}枚を選択`; $('shareGo').disabled = $('moveGo').disabled = !shareSel.size; $('shareAll').textContent = shareSel.size === ps.length ? 'すべて解除' : 'すべて選択'; }
   hydrate($('photos'));
+  renderTagEditor($('dayTags'), b.tags || []);
+  renderDayEvents();
   const ks = contentKeys();
   const prev = ks.filter(x => x < openDate).pop(), next = ks.find(x => x > openDate);
   $('prevD').disabled = !prev; $('nextD').disabled = !next;
@@ -806,7 +1116,7 @@ function openPicker(files, fixed){
   closePicker();
   pickFixed = fixed; const run = ++pickRun;
   picks = files.map((file, n) => ({n, file, url: URL.createObjectURL(file), thumb: null, info: null, d: fixed || null, sel: true, bad: false}));
-  $('picker').hidden = false; document.body.style.overflow = 'hidden'; $('picker').scrollTop = 0;
+  $('picker').hidden = false; raise($('picker')); syncScroll(); $('picker').scrollTop = 0;
   pushOverlay();
   $('pickGroups').innerHTML = `<div class="hint">${files.length}枚を読み込み中…</div>`; renderPickCount();
   (async () => {
@@ -840,7 +1150,7 @@ function closePicker(){
   pickRun++;
   for(const it of picks){ URL.revokeObjectURL(it.url); if(it.thumb) URL.revokeObjectURL(it.thumb); }
   picks = []; $('picker').hidden = true; $('pickGroups').innerHTML = '';
-  if(!openDate && $('settings').hidden) document.body.style.overflow = '';
+  syncScroll();
 }
 const pickDate = it => it.d || it.info.date;
 const pickKey = it => pickDate(it) + ' ' + it.info.date + ' ' + it.info.time + ':' + (it.info.sec || '00') + ' ' + String(it.n).padStart(5, '0');
@@ -914,7 +1224,21 @@ function tiffDate(v, t){
   if(t0[0x8769]){ const ex = tags(t + g32(t0[0x8769]+8)); if(ex[0x9003]) s = ascii(ex[0x9003]); else if(ex[0x9004]) s = ascii(ex[0x9004]); }
   if(!s && t0[0x0132]) s = ascii(t0[0x0132]);
   const m = s && s.match(/^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2})(?::(\d{2}))?/);
-  return m && m[1] !== '0000' ? {date:`${m[1]}-${m[2]}-${m[3]}`, time:`${m[4]}:${m[5]}`, sec: m[6] || '00'} : null;
+  let gps = null;
+  if(t0[0x8825]){   // GPS block, if the phone left it in (Android's photo picker usually removes it)
+    try{
+      const g = tags(t + g32(t0[0x8825]+8));
+      const dms = e => { const off = t + g32(e+8), r = i => g32(off+i*8) / (g32(off+i*8+4) || 1); return r(0) + r(1)/60 + r(2)/3600; };
+      const ref = e => String.fromCharCode(v.getUint8(e+8));
+      if(g[2] && g[4]){
+        let lat = dms(g[2]), lng = dms(g[4]);
+        if(g[1] && ref(g[1]) === 'S') lat = -lat;
+        if(g[3] && ref(g[3]) === 'W') lng = -lng;
+        if(isFinite(lat) && isFinite(lng) && (lat || lng)) gps = [+lat.toFixed(5), +lng.toFixed(5)];
+      }
+    }catch(e){}
+  }
+  return m && m[1] !== '0000' ? {date:`${m[1]}-${m[2]}-${m[3]}`, time:`${m[4]}:${m[5]}`, sec: m[6] || '00', gps} : null;
 }
 function nameInfo(name){
   const m = name.match(/(20\d{2})(\d{2})(\d{2})[_-]?(\d{2})(\d{2})(\d{2})?/);
@@ -989,7 +1313,7 @@ async function runImports(){
   if(importing) return;
   importing = true; $('upload').hidden = false;
   let wake = null; try{ wake = await navigator.wakeLock.request('screen'); }catch(e){}
-  let ok = 0, done = 0, total = 0, procMs = 0, upMs = 0; const days = new Set(), t0 = Date.now();
+  let ok = 0, done = 0, total = 0, procMs = 0, upMs = 0, gpsN = 0; const days = new Set(), t0 = Date.now();
   const step = () => {
     total = done + importQueue.length + inFlight;
     let eta = '';
@@ -1036,6 +1360,7 @@ async function runImports(){
         try{ await idbPut('blobs', id, full.blob); await idbPut('blobs', thumb, th.blob); }catch(e){}
         // record each photo as soon as it is in Drive, so nothing is lost if the app is closed mid-way
         const entry = {id, thumb, taken:`${info.date} ${info.time}:${info.sec || '00'}`, w:full.w, h:full.h, addedAt: Date.now()};
+        if(info.gps){ entry.gps = info.gps; gpsN++; }
         writeDay(date, cur => ({...cur, photos: [...cur.photos, entry]}));
         days.add(date); ok++;
       }catch(e){
@@ -1052,7 +1377,7 @@ async function runImports(){
   try{ if(wake) await wake.release(); }catch(e){}
   importing = false; $('upload').hidden = true;
   const sec = Math.round((Date.now() - t0) / 1000), per = ms => (ms / Math.max(1, done) / 1000).toFixed(1);
-  if(ok) toast(`${ok}枚を${days.size}日分に追加しました（${sec}秒／1枚あたり 処理${per(procMs)}秒・送信${per(upMs)}秒）`, 5000);
+  if(ok) toast(`${ok}枚を${days.size}日分に追加しました（${sec}秒／1枚あたり 処理${per(procMs)}秒・送信${per(upMs)}秒／位置情報つき ${gpsN}枚）`, 6000);
   showFail();
   if(ok && !openDate){ const last = [...days].sort().pop(); const {y,m} = parseKey(last); viewY = y; viewM = m; renderCal(); }
   if(ok) syncNow();
@@ -1242,21 +1567,30 @@ window.addEventListener('resize', () => { if(lbIndex >= 0) applyZoom(false); });
 document.addEventListener('keydown', e => {
   if(lbIndex >= 0){ if(e.key === 'ArrowLeft') lbGo(-1); else if(e.key === 'ArrowRight') lbGo(1); else if(e.key === 'Escape') viaBack(closeLb)(); return; }
   if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if(e.key === 'Escape'){ if(!$('settings').hidden) viaBack(closeSettings)(); else if(!$('picker').hidden) viaBack(closePicker)(); else if(openDate) viaBack(closeDay)(); }
+  if(e.key === 'Escape'){ const t = topOverlay(); if(t) viaBack(closers[t])(); }
 });
 /* Android back button closes overlays */
 function pushOverlay(){ try{ history.pushState({o:1}, ''); }catch(e){} }
-window.addEventListener('popstate', () => { if(lbIndex >= 0) closeLb(); else if(!$('settings').hidden) closeSettings(); else if(!$('picker').hidden) closePicker(); else if(openDate) closeDay(); });
+/* The sheet on top (highest z-index) is the one the back button closes. */
+const closers = {lb: () => closeLb(), day: () => closeDay(), event: () => closeEvent(), settings: () => closeSettings(), picker: () => closePicker()};
+function topOverlay(){
+  if(lbIndex >= 0) return 'lb';
+  const open = [['day','sheet'], ['event','evSheet'], ['settings','settings'], ['picker','picker']].filter(([, id]) => !$(id).hidden);
+  open.sort((a, b) => (+$(b[1]).style.zIndex || 10) - (+$(a[1]).style.zIndex || 10));
+  return open.length ? open[0][0] : null;
+}
+window.addEventListener('popstate', () => { const t = topOverlay(); if(t) closers[t](); });
 const _openDay = openDay; openDay = k => { if(!openDate) pushOverlay(); _openDay(k); };
 const _openLb = openLb; openLb = (i, m) => { pushOverlay(); _openLb(i, m); };
 const viaBack = fn => () => { if(history.state && history.state.o) history.back(); else fn(); };
 $('closeSheet').onclick = viaBack(closeDay);
 $('lbClose').onclick = viaBack(closeLb);
 $('closePicker').onclick = viaBack(closePicker);
+$('closeEv').onclick = viaBack(closeEvent);
 
 /* ---------------- Settings ---------------- */
-function openSettings(){ $('sizeSel').value = String(fullPx()); $('cidIn').value = clientId; $('cidMsg').textContent = ''; $('clearCacheYes').hidden = true; $('clearCache').hidden = false; $('settings').hidden = false; document.body.style.overflow = 'hidden'; updateConn(); cacheInfo(); pushOverlay(); }
-function closeSettings(){ $('settings').hidden = true; if(!openDate) document.body.style.overflow = ''; }
+function openSettings(){ $('sizeSel').value = String(fullPx()); $('cidIn').value = clientId; $('cidMsg').textContent = ''; $('clearCacheYes').hidden = true; $('clearCache').hidden = false; $('settings').hidden = false; raise($('settings')); syncScroll(); updateConn(); cacheInfo(); pushOverlay(); }
+function closeSettings(){ $('settings').hidden = true; syncScroll(); }
 async function cacheInfo(){
   let s = '';
   try{ const n = await idbCount('blobs'); s = `画像 ${n}件をこの端末に保存中`; }catch(e){ s = '取得できません'; }
@@ -1284,7 +1618,7 @@ $('clearCacheYes').onclick = async () => {
 /* ---------------- Boot ---------------- */
 (async () => {
   try{
-    const ix = await idbGet('kv','index'); if(ix && ix.days){ Object.values(ix.days).forEach(orderDay); local = ix; }
+    const ix = await idbGet('kv','index'); if(ix && ix.days){ Object.values(ix.days).forEach(orderDay); ix.events ||= {}; ix.deletedEvents ||= {}; local = ix; }
     dirty = !!(await idbGet('kv','dirty'));
   }catch(e){}
   renderAll();
